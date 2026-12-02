@@ -33,7 +33,7 @@ Downloads the paper artefacts from Zenodo, verifies each selected tarball agains
 record's SHA256SUMS, and extracts it at the repository root.
 
 Options:
-  --record <id>         Zenodo record/deposition id (for this paper: 23804374).
+  --record <id>         Zenodo record/deposition id (for this paper: 24746286).
   --what <selection>    predictions, checkpoints, datasets, or all.
   --force               Allow extraction to overwrite existing files.
   --download-dir <dir>  Archive cache directory. Default:

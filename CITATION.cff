@@ -17,6 +17,10 @@ version: "1.0.0"
 date-released: 2026-11-02
 repository-code: "https://github.com/Lmmp-02/late-fusion-variant-calling"
 license: MIT
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.23804373
+    description: "Paper artefacts on Zenodo (datasets, checkpoints, predictions; all versions)"
 preferred-citation:
   type: article
   title: "When Does a Second Sequencing Technology Help? Late Fusion of Technology-Specific DeepVariant Models under Reduced Coverage"

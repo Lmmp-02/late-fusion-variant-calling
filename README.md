@@ -1,12 +1,14 @@
 # DeepVariant Late Fusion — Reproducibility Companion
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23804373.svg)](https://doi.org/10.5281/zenodo.23804373)
+
 Companion repository for the paper *When Does a Second Sequencing Technology Help? Late Fusion of Technology-Specific DeepVariant Models under Reduced Coverage*.
 
 **Authors:** Javier Lázaro, Luisa Meseguer, Mario Solis, Alejandro Borrallo, Elena Alvarez
 
-**Status:** preprint draft, October 2026
+**Status:** code release v1.0.0, December 2026; manuscript in preparation
 
-**Paper artefacts:** Zenodo record `23804374`, DOI [`10.5281/zenodo.23804374`](https://doi.org/10.5281/zenodo.23804374)
+**Paper artefacts:** Zenodo (all versions), DOI [`10.5281/zenodo.23804373`](https://doi.org/10.5281/zenodo.23804373)
 
 This repository contains the code, experiment configuration and versioned numerical results needed to reproduce the paper at four levels. DeepVariant is kept technology-specific and unchanged; lightweight downstream heads are evaluated offline on a singleton-locus candidate set built from paired Illumina and Oxford Nanopore (ONT) data. These experiments are **candidate-level analyses, not end-to-end variant-calling improvements over DeepVariant**.
 
@@ -15,8 +17,8 @@ This repository contains the code, experiment configuration and versioned numeri
 | Level | Reproduces | Inputs / download | Hardware and runtime | Entry point and check |
 |---|---|---|---|---|
 | **0** | Paper tables and generated figures | Repository only | CPU; a few seconds | `pip install -r paper/requirements.txt`<br>`python paper/make_all.py`<br>`git diff --exit-code paper/tables` |
-| **1** | Analysis CSVs from the published prediction dumps | `paper_predictions.tar` — 622 MB | CPU; minutes | `scripts/fetch_paper_artifacts.sh --record 23804374 --what predictions`<br>`python training/scripts/paper/analyse_predictions.py --pred_dir training/out/paper/predictions --out_dir training/out/paper/analysis`<br>`python training/scripts/paper/compare_with_reference.py --analysis_dir training/out/paper/analysis --mode exact` |
-| **2** | The 40 heads, prediction dumps and analysis CSVs | Seven multimodal dataset archives — 11.4 GB | GPU recommended; hours, hardware-dependent | `scripts/fetch_paper_artifacts.sh --record 23804374 --what datasets`<br>`bash training/scripts/paper/run_paper_experiments.sh all`<br>`python training/scripts/paper/compare_with_reference.py --analysis_dir training/out/paper/analysis --mode tolerance` |
+| **1** | Analysis CSVs from the published prediction dumps | `paper_predictions.tar` — 622 MB | CPU; minutes | `scripts/fetch_paper_artifacts.sh --record 24746286 --what predictions`<br>`python training/scripts/paper/analyse_predictions.py --pred_dir training/out/paper/predictions --out_dir training/out/paper/analysis`<br>`python training/scripts/paper/compare_with_reference.py --analysis_dir training/out/paper/analysis --mode exact` |
+| **2** | The 40 heads, prediction dumps and analysis CSVs | Seven multimodal dataset archives — 11.4 GB | GPU recommended; hours, hardware-dependent | `scripts/fetch_paper_artifacts.sh --record 24746286 --what datasets`<br>`bash training/scripts/paper/run_paper_experiments.sh all`<br>`python training/scripts/paper/compare_with_reference.py --analysis_dir training/out/paper/analysis --mode tolerance` |
 | **3** | The seven singleton-locus multimodal datasets from public sequencing inputs | Public GIAB / ONT BAMs, reference and truth data; size depends on source preparation | HPC-class; not benchmarked end to end outside the original cluster | Prepare inputs as in [`docs/reproduce_datasets.md`](docs/reproduce_datasets.md), then `bash scripts/reproduce_datasets.sh --runtime docker`<br>`python scripts/multimodal/check_group_counts.py` |
 
 The Zenodo record also contains `paper_checkpoints.tar` (169.6 MB), with the 4 canonical and 36 paper checkpoints. Archives are extracted at the repository root; internal paths are repository-relative. The record is public, so `scripts/fetch_paper_artifacts.sh` does not require a token.
@@ -57,4 +59,4 @@ The benchmark uses GIAB HG002–HG005 Illumina data and GIAB v4.2.1 truth/confid
 
 ## Citation and licences
 
-Code in this repository is released under the [MIT licence](LICENSE). The Zenodo dataset is released under **CC BY 4.0** and has DOI [`10.5281/zenodo.23804374`](https://doi.org/10.5281/zenodo.23804374). Citation metadata for the software and preferred paper citation are in [`CITATION.cff`](CITATION.cff). The archived paper artefacts are cited separately through the Zenodo DOI above.
+Code in this repository is released under the [MIT licence](LICENSE). The Zenodo dataset is released under **CC BY 4.0** and has DOI [`10.5281/zenodo.23804373`](https://doi.org/10.5281/zenodo.23804373). Citation metadata for the software and preferred paper citation are in [`CITATION.cff`](CITATION.cff). The archived paper artefacts are cited separately through the Zenodo DOI above.
