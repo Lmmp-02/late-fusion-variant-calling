@@ -15,7 +15,7 @@ authors:
     given-names: "Elena"
 version: "1.0.0"
 date-released: 2026-11-02
-repository-code: "https://github.com/Lmmp-02/VariantCalling"
+repository-code: "https://github.com/Lmmp-02/late-fusion-variant-calling"
 license: MIT
 preferred-citation:
   type: article
